@@ -1,0 +1,87 @@
+Region,Source_region,Level,GRP_per_capita,Period,Value_source,Per_capita_source,Value_added_thousand_RUB
+Россия,Российская Федерация,country,980616.0,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,143869837312.9
+Белгородская область,Белгородская область,region,847355.5,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,1292637379.6
+Брянская область,Брянская область,region,479038.9,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,555000135.1
+Владимирская область,Владимирская область,region,590342.2,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,787440953.2
+Воронежская область,Воронежская область,region,611013.3,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,1401633435.5
+Ивановская область,Ивановская область,region,400247.9,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,367995914.5
+Калужская область,Калужская область,region,650263.4,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,697116835.2
+Костромская область,Костромская область,region,506353.9,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,291127188.4
+Курская область,Курская область,region,625261.6,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,670652496.8
+Липецкая область,Липецкая область,region,695067.9,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,786957233.6
+Московская область,Московская область,region,915530.8,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,7843348595.9
+Орловская область,Орловская область,region,527011.0,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,371621829.0
+Рязанская область,Рязанская область,region,573941.9,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,627747795.0
+Смоленская область,Смоленская область,region,556027.3,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,489287878.7
+Тамбовская область,Тамбовская область,region,469904.1,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,457080875.9
+Тверская область,Тверская область,region,516528.1,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,629446871.1
+Тульская область,Тульская область,region,684716.6,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,1019597730.4
+Ярославская область,Ярославская область,region,631283.2,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,757616258.2
+Москва,Город Москва столица Российской Федерации город федерального значения,region,2338696.2,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,30542556207.1
+Республика Карелия,Республика Карелия,region,750455.0,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,397840227.7
+Республика Коми,Республика Коми,region,1339837.9,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,978616251.2
+Ненецкий автономный округ,Ненецкий автономный округ (Архангельская область),region,11817986.7,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,489323738.3
+Архангельская область,Архангельская область (кроме Ненецкого автономного округа),region,730929.7,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,708602705.4
+Вологодская область,Вологодская область,region,911082.2,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,1032805493.0
+Калининградская область,Калининградская область,region,723656.1,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,746567810.3
+Ленинградская область,Ленинградская область,region,826787.2,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,1665888615.6
+Мурманская область,Мурманская область,region,1750720.3,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,1158922550.4
+Новгородская область,Новгородская область,region,658706.1,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,381227471.8
+Псковская область,Псковская область,region,437404.5,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,259093042.2
+Санкт-Петербург,Город Санкт-Петербург город федерального значения,region,2030003.1,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,11376096798.7
+Республика Адыгея (Адыгея),Республика Адыгея (Адыгея),region,387231.2,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,192893435.9
+Республика Калмыкия,Республика Калмыкия,region,454430.0,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,120632081.0
+Республика Крым,Республика Крым,region,347091.9,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,667786771.2
+Краснодарский край,Краснодарский край,region,744977.2,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,4340008363.7
+Астраханская область,Астраханская область,region,806955.9,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,769968247.2
+Волгоградская область,Волгоградская область,region,494493.5,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,1227051961.7
+Ростовская область,Ростовская область,region,565357.1,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,2362308066.6
+Севастополь,Город федерального значения Севастополь,region,416824.2,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,230446665.6
+Республика Дагестан,Республика Дагестан,region,275218.6,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,880243161.5
+Республика Ингушетия,Республика Ингушетия,region,163884.7,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,84432903.5
+Кабардино-Балкарская Республика,Кабардино-Балкарская Республика,region,275441.5,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,248944544.7
+Карачаево-Черкесская Республика,Карачаево-Черкесская Республика,region,266415.5,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,124887599.1
+Республика Северная Осетия-Алания,Республика Северная Осетия-Алания,region,327222.9,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,223516450.5
+Чеченская Республика,Чеченская Республика,region,207863.2,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,316764031.9
+Ставропольский край,Ставропольский край,region,414508.3,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,1200759716.6
+Республика Башкортостан,Республика Башкортостан,region,551797.9,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,2253879352.8
+Республика Марий Эл,Республика Марий Эл,region,380095.0,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,256311722.1
+Республика Мордовия,Республика Мордовия,region,441116.4,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,342485895.1
+Республика Татарстан (Татарстан),Республика Татарстан (Татарстан),region,1052658.1,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,4211531512.2
+Удмуртская Республика,Удмуртская Республика,region,677152.9,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,978891510.6
+Чувашская Республика - Чувашия,Чувашская Республика - Чувашия,region,425846.9,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,501878927.3
+Пермский край,Пермский край,region,802514.8,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,2019729864.0
+Кировская область,Кировская область,region,486496.1,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,556378323.5
+Нижегородская область,Нижегородская область,region,753918.6,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,2333654716.7
+Оренбургская область,Оренбургская область,region,855153.7,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,1580819106.9
+Пензенская область,Пензенская область,region,476057.3,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,596907264.5
+Самарская область,Самарская область,region,771225.7,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,2432085744.8
+Саратовская область,Саратовская область,region,495388.9,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,1197839572.3
+Ульяновская область,Ульяновская область,region,504657.9,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,598692335.4
+Курганская область,Курганская область,region,443332.3,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,340017723.0
+Свердловская область,Свердловская область,region,830236.1,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,3529687530.7
+Ханты-Мансийский автономный округ — Югра,Ханты-Мансийский автономный округ - Югра (Тюменская область),region,4016755.4,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,6917085776.7
+Ямало-Ненецкий автономный округ,Ямало-Ненецкий автономный округ (Тюменская область),region,10382980.6,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,5314165222.8
+Тюменская область,Тюменская область (кроме Ханты-Мансийского автономного округа-Югры и Ямало-Ненецкого автономного округа),region,1084158.2,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,1740705983.1
+Челябинская область,Челябинская область,region,663734.3,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,2266222027.4
+Республика Алтай,Республика Алтай,region,429449.7,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,90523277.1
+Республика Тыва,Республика Тыва,region,326193.9,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,109849372.5
+Республика Хакасия,Республика Хакасия,region,657104.7,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,349324089.8
+Алтайский край,Алтайский край,region,443502.7,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,950400035.1
+Красноярский край,Красноярский край,region,1173156.6,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,3344593238.4
+Иркутская область,Иркутская область,region,1008507.9,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,2373930671.6
+Кемеровская область - Кузбасс,Кемеровская область - Кузбасс,region,849221.7,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,2191098248.2
+Новосибирская область,Новосибирская область,region,714168.0,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,1996727297.6
+Омская область,Омская область,region,515707.1,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,949829324.9
+Томская область,Томская область,region,779256.1,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,823997875.1
+Республика Бурятия,Республика Бурятия,region,464588.4,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,453573054.6
+Забайкальский край,Забайкальский край,region,570954.9,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,568941751.1
+Республика Саха (Якутия),Республика Саха (Якутия),region,2031054.3,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,2026380839.2
+Камчатский край,Камчатский край,region,1244872.4,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,361824638.5
+Приморский край,Приморский край,region,876983.2,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,1605772821.1
+Хабаровский край,Хабаровский край,region,846060.8,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,1090087595.7
+Амурская область,Амурская область,region,806625.0,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,612941448.2
+Магаданская область,Магаданская область,region,2349452.3,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,317436852.5
+Сахалинская область,Сахалинская область,region,3629973.1,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,1681664902.1
+Еврейская автономная область,Еврейская автономная область,region,551064.5,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,81843553.0
+Чукотский автономный округ,Чукотский автономный округ,region,3042048.7,2022,https://www.fedstat.ru/indicator/61497,https://www.fedstat.ru/indicator/61483,145631996.2

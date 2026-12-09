@@ -1,0 +1,11 @@
+# Data preparation and modeling
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+matplotlib==3.10.0
+seaborn==0.13.2
+ipykernel==7.3.0
+
+# Service
+streamlit==1.50.0
