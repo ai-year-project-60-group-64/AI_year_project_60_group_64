@@ -1,5 +1,128 @@
 # ИИ-ассистент для служб психотерапии - система первичной оценки, клинической маршрутизации и поддержки принятия решений.
 
+## Запуск FastAPI с обученным BERT
+
+Сервис принимает текст на английском языке и возвращает одну из семи меток датасета, оценки по всем классам и версию модели. Пользователь может просмотреть свои предсказания, получить статистику времени ответа и очистить историю.
+
+[Модель, метрики и обучение](ML/BERT/README.md) · [Схема базы и миграции](migrations/README.md)
+
+### Подготовка и запуск
+
+Понадобятся Git LFS, Python 3.11 или новее и Docker с Compose v2. Пример для Windows рассчитан на PowerShell и Python 3.13. Все команды выполняются в корне клонированного репозитория.
+
+```powershell
+git lfs install
+git lfs pull
+py -3.13 scripts/prepare.py .\bert_mental_health_model.zip
+docker compose up --build -d
+docker compose ps
+curl.exe -sS http://localhost:8000/health
+```
+
+В Linux и macOS замените `py -3.13` на `python3`, а `curl.exe` на `curl`. Путь к архиву в Bash — `./bert_mental_health_model.zip`.
+
+Если Git LFS недоступен, положите исходный `bert_mental_health_model.zip` в корень проекта и пропустите команды `git lfs`.
+
+При первом запуске `scripts/prepare.py` проверяет SHA-256 архива, извлекает модель в `artifacts/bert_mental_health_model/` и создаёт `.env` по [шаблону](.env.example). Готовая папка модели и существующий `.env` сохраняются. В этом случае скрипт пропускает соответствующий шаг.
+
+Compose запускает PostgreSQL и API. После применения миграций и загрузки модели [проверка готовности](http://localhost:8000/health) возвращает HTTP 200.
+
+```json
+{"status":"ready","database":"ok","model":"ok"}
+```
+
+Если сервис ещё загружается, проверьте `docker compose logs --tail 60 api` и повторите запрос. При ответе `503` поле со значением `unavailable` укажет на недоступный компонент. Команда `docker compose down` останавливает сервис и сохраняет том базы данных.
+
+### Настройки
+
+| Переменная | Назначение |
+|---|---|
+| `JWT_SECRET` | Ключ подписи JWT длиной от 32 символов. Его создаёт скрипт подготовки |
+| `JWT_EXPIRE_MINUTES` | Срок действия токена, по умолчанию 30 минут |
+| `POSTGRES_USER`, `POSTGRES_DB` | Пользователь и база, оба по умолчанию `mental_health` |
+| `POSTGRES_PASSWORD` | Пароль PostgreSQL, создаётся при подготовке |
+| `DATABASE_URL` | Строка подключения. Compose формирует её из настроек PostgreSQL |
+| `MODEL_VERSION` | Версия весов в ответах и истории, по умолчанию `1.0.0` |
+| `MODEL_DIR` | В контейнере — `/app/artifacts/bert_mental_health_model` |
+
+Храните `.env` локально. При повторном запуске с существующим томом PostgreSQL используйте прежние параметры подключения.
+
+### Запрос через Swagger UI
+
+1. Откройте [документацию API](http://localhost:8000/docs). Для `POST /auth/register` нажмите **Try it out**, задайте логин и пароль и выполните запрос. Допустимы 3–64 символа в логине (латинские буквы, цифры, точка, дефис, подчёркивание) и 8–128 символов в пароле.
+2. Нажмите **Authorize**, введите тот же логин и пароль, подтвердите вход и закройте окно. Swagger UI получит JWT и добавит его к защищённым запросам.
+3. Вызовите `GET /auth/me`, чтобы проверить, под какой учётной записью выполнен вход.
+4. Выполните `POST /forward` с телом запроса ниже.
+
+```json
+{"text":"I keep worrying about tomorrow and find it difficult to relax."}
+```
+
+Поле `text` принимает от 2 до 20 000 символов после удаления пробелов по краям. Модель обрабатывает первые 256 токенов с учётом специальных токенов.
+
+В ответе `id` соответствует записи истории, `prediction` содержит выбранную метку, `confidence` — её оценку, `scores` — семь пар `label` и `score`. Поле `inference_time_ms` показывает время классификации в миллисекундах, `model_version` содержит версию весов. Оценки модели нельзя интерпретировать как вероятность медицинского диагноза.
+
+### Пример с curl в Bash
+
+При каждом запуске пример создаёт отдельную локальную учётную запись со случайным логином и паролем.
+
+```bash
+base=http://localhost:8000
+login="demo_$(python3 -c 'import secrets; print(secrets.token_hex(5))')"
+password=$(python3 -c 'import secrets; print(secrets.token_hex(16))')
+
+curl -fsS "$base/auth/register" \
+  -H 'Content-Type: application/json' \
+  -d "{\"username\":\"$login\",\"password\":\"$password\"}"
+
+token=$(curl -fsS "$base/auth/token" \
+  --data-urlencode "username=$login" \
+  --data-urlencode "password=$password" |
+  python3 -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')
+
+curl -fsS "$base/forward" \
+  -H "Authorization: Bearer $token" \
+  -H 'Content-Type: application/json' \
+  -d '{"text":"I keep worrying about tomorrow and find it difficult to relax."}'
+
+curl -fsS -H "Authorization: Bearer $token" "$base/history?limit=10&offset=0"
+curl -fsS -H "Authorization: Bearer $token" "$base/stats"
+```
+
+### Маршруты
+
+| Метод | Путь | JWT | Результат |
+|---|---|---|---|
+| GET | `/info` | Нет | Назначение сервиса и ограничения модели |
+| GET | `/health` | Нет | Состояние базы данных и модели |
+| GET | `/models` | Нет | Версия, язык, метки и длина входа |
+| POST | `/auth/register` | Нет | Создание пользователя из JSON, HTTP 201 |
+| POST | `/auth/token` | Нет | Обмен формы `username` и `password` на JWT |
+| GET | `/auth/me` | Да | Идентификатор и логин владельца токена |
+| POST | `/forward` | Да | Классификация текста |
+| GET | `/history` | Да | История с фильтрами `label` и `model_version`, `limit` от 1 до 100 и `offset` от 0 |
+| GET | `/history/{record_id}` | Да | Одна запись пользователя |
+| GET | `/stats` | Да | Число сохранённых предсказаний, среднее, P50, P95 и P99 в мс |
+| DELETE | `/history` | Да | Удаление всей истории текущего пользователя |
+
+Пароли хешируются с помощью Argon2. Защищённые маршруты ожидают заголовок `Authorization: Bearer <JWT>`. Сервис возвращает `400` при повторной регистрации логина, `401` при ошибке входа или проверки токена, `404` для недоступной записи истории и `422` при ошибке валидации.
+
+В истории сохраняются владелец, метка, оценка, версия модели, дата и время обработки запроса. Исходный текст в базу не записывается. Статистика учитывает сохранённые успешные вызовы `/forward` текущего пользователя. После очистки истории количество равно нулю, среднее и квантили равны `null`.
+
+### Проверки для разработки
+
+```powershell
+py -3.13 -m venv .venv-check
+.\.venv-check\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv-check\Scripts\ruff.exe check app tests migrations scripts
+.\.venv-check\Scripts\mypy.exe
+.\.venv-check\Scripts\pytest.exe -q
+```
+
+Для тестов API используются TestClient, временная SQLite и тестовый классификатор. Для проверки с PostgreSQL и настоящими весами запустите Compose и выполните пример запроса.
+
+---
+
 # Авторы проекта
 
 **Куратор**: Кузнецов Виктор
