@@ -1,0 +1,23 @@
+.git
+.github
+.env
+.venv
+.venv-check
+**/__pycache__
+**/*.pyc
+.mypy_cache
+.ruff_cache
+.pytest_cache
+**/*.egg-info
+EDA
+ML
+Ovchinnikova A
+data
+artifacts
+*.db
+*.zip
+*.ipynb
+bert_mental_health_model
+best_bert_checkpoint
+Combined Data.csv
+*.patch
