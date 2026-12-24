@@ -1,3 +1,27 @@
 .idea/
 .venv/
 .DS_Store
+
+# FastAPI / BERT checkpoint
+.env
+__pycache__/
+*.py[cod]
+*.db
+*.db-*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+artifacts/
+bert_mental_health_model/
+best_bert_checkpoint/
+bert_training_history.csv
+bert_test_report.csv
+bert_confusion_matrix.png
+Combined Data.csv
+bert_mental_health_model*.zip
+fastapi_bert*.patch
+fastapi_bert*.zip
+pytest-of-*/
+
+.venv-check/
