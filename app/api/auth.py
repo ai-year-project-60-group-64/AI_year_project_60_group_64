@@ -5,7 +5,14 @@ from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
-from app.core.security import DUMMY_HASH, Config, issue_token, password_hash, unauthorized
+from app.core.security import (
+    DUMMY_HASH,
+    Config,
+    CurrentUser,
+    issue_token,
+    password_hash,
+    unauthorized,
+)
 from app.db.models import User
 from app.db.session import DB
 from app.schemas import ErrorResponse, RegisterRequest, TokenResponse, UserResponse
@@ -34,3 +41,9 @@ def login(form: Annotated[OAuth2PasswordRequestForm, Depends()], db: DB, config:
     if user is None or not valid:
         raise unauthorized()
     return TokenResponse(access_token=issue_token(user.id, config))
+
+
+@router.get("/me", response_model=UserResponse, responses={401: {"model": ErrorResponse}})
+def me(user: CurrentUser) -> UserResponse:
+    """Return the ID and username associated with the current access token."""
+    return UserResponse.model_validate(user)

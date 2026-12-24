@@ -109,3 +109,28 @@ def test_model_missing(settings: Settings) -> None:
         headers = register_and_login(client)
         assert client.post("/forward", headers=headers, json={"text": "Hello"}).status_code == 503
         assert client.get("/stats", headers=headers).json()["total_predictions"] == 0
+
+
+def test_me_returns_only_current_identity(client: TestClient) -> None:
+    assert client.get("/auth/me").status_code == 401
+    assert client.get("/auth/me", headers={"Authorization": "Bearer invalid"}).status_code == 401
+
+    first = register_and_login(client, "alice")
+    second = register_and_login(client, "bob")
+    alice = client.get("/auth/me", headers=first)
+    bob = client.get("/auth/me", headers=second)
+    assert alice.status_code == bob.status_code == 200
+    assert set(alice.json()) == set(bob.json()) == {"id", "username"}
+    assert alice.json()["username"] == "alice"
+    assert bob.json()["username"] == "bob"
+    assert alice.json()["id"] != bob.json()["id"]
+
+
+def test_forward_requires_valid_token(client: TestClient) -> None:
+    headers = register_and_login(client)
+    body = {"text": "I worry about tomorrow."}
+    assert client.post("/forward", json=body).status_code == 401
+    invalid = {"Authorization": "Bearer invalid"}
+    assert client.post("/forward", headers=invalid, json=body).status_code == 401
+    assert client.get("/history", headers=headers).json()["total"] == 0
+    assert client.get("/stats", headers=headers).json()["total_predictions"] == 0

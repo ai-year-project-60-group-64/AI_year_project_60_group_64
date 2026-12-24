@@ -2,111 +2,124 @@
 
 ## Запуск FastAPI с обученным BERT
 
-Для запуска из корня репозитория нужны **Python 3.11+** и **Docker с Compose v2**. На macOS и Linux команду `python` иногда нужно заменить на `python3`, в Windows можно использовать `py -3.11`.
+Сервис принимает текст на английском языке и возвращает одну из семи меток датасета, оценки по всем классам и версию модели. Пользователь может просмотреть свои предсказания, получить статистику времени ответа и очистить историю.
 
-### Подготовка модели и секретов
+[Модель, метрики и обучение](ML/BERT/README.md) · [Схема базы и миграции](migrations/README.md)
 
-Если у вас есть исходный архив модели, положите его рядом с папкой репозитория и выполните
+### Подготовка и запуск
 
-```bash
-python scripts/prepare.py ../bert_mental_health_model.zip
+Понадобятся Git LFS, Python 3.11 или новее и Docker с Compose v2. Пример для Windows рассчитан на PowerShell и Python 3.13. Все команды выполняются в корне клонированного репозитория.
+
+```powershell
+git lfs install
+git lfs pull
+py -3.13 scripts/prepare.py .\bert_mental_health_model.zip
+docker compose up --build -d
+docker compose ps
+curl.exe -sS http://localhost:8000/health
 ```
 
-После публикации релиза `v1.0.0` в этом репозитории можно вместо этого использовать `python scripts/prepare.py`. Скрипт скачает [архив релиза](https://github.com/ai-year-project-60-group-64/AI_year_project_60_group_64/releases/download/v1.0.0/bert_mental_health_model.zip). Для обеих команд он сверяет SHA-256 исходного ZIP, распаковывает модель в `artifacts/bert_mental_health_model/` и создаёт `.env` со случайными секретами. Уже существующие папку модели и `.env` скрипт сохраняет. Чтобы заменить модель, перенесите старую папку в другое место. Для нового экспорта обновите URL, контрольную сумму и MODEL_VERSION.
+В Linux и macOS замените `py -3.13` на `python3`, а `curl.exe` на `curl`. Путь к архиву в Bash — `./bert_mental_health_model.zip`.
 
-### Запуск и проверка
+Если Git LFS недоступен, положите исходный `bert_mental_health_model.zip` в корень проекта и пропустите команды `git lfs`.
 
-```bash
-docker compose up --build
+При первом запуске `scripts/prepare.py` проверяет SHA-256 архива, извлекает модель в `artifacts/bert_mental_health_model/` и создаёт `.env` по [шаблону](.env.example). Готовая папка модели и существующий `.env` сохраняются. В этом случае скрипт пропускает соответствующий шаг.
+
+Compose запускает PostgreSQL и API. После применения миграций и загрузки модели [проверка готовности](http://localhost:8000/health) возвращает HTTP 200.
+
+```json
+{"status":"ready","database":"ok","model":"ok"}
 ```
 
-После старта откройте [готовность сервиса](http://localhost:8000/health). Ожидается HTTP 200 и `{"status":"ready","database":"ok","model":"ok"}`. Если видите 503, проверьте `docker compose logs api` и наличие файлов модели. Если вы распаковали архив вручную в Linux, убедитесь, что пользователь контейнера может прочитать файл весов. После добавления весов выполните `docker compose restart api`.
+Если сервис ещё загружается, проверьте `docker compose logs --tail 60 api` и повторите запрос. При ответе `503` поле со значением `unavailable` укажет на недоступный компонент. Команда `docker compose down` останавливает сервис и сохраняет том базы данных.
 
-В [Swagger UI](http://localhost:8000/docs) откройте **POST /auth/register → Try it out**. Задайте уникальный логин латиницей от 3 символов и пароль от 8 символов, нажмите **Execute**. Ожидается 201. В **Authorize** введите те же логин и пароль, оставьте остальные поля по умолчанию. В **POST /forward** отправьте `{"text":"I keep worrying about tomorrow and find it difficult to relax."}`. Проверьте код 200, семь оценок в `scores`, новую запись в **GET /history** и рост счётчика в **GET /stats**. **DELETE /history** удаляет всю вашу историю. Для проверки используйте отдельную учебную учётную запись.
+### Настройки
 
-PostgreSQL хранит данные в именованном томе. Alembic применяет миграции при старте. Веса подключены только на чтение. Остановить сервис можно командой `docker compose down`.
+| Переменная | Назначение |
+|---|---|
+| `JWT_SECRET` | Ключ подписи JWT длиной от 32 символов. Его создаёт скрипт подготовки |
+| `JWT_EXPIRE_MINUTES` | Срок действия токена, по умолчанию 30 минут |
+| `POSTGRES_USER`, `POSTGRES_DB` | Пользователь и база, оба по умолчанию `mental_health` |
+| `POSTGRES_PASSWORD` | Пароль PostgreSQL, создаётся при подготовке |
+| `DATABASE_URL` | Строка подключения. Compose формирует её из настроек PostgreSQL |
+| `MODEL_VERSION` | Версия весов в ответах и истории, по умолчанию `1.0.0` |
+| `MODEL_DIR` | В контейнере — `/app/artifacts/bert_mental_health_model` |
 
-### Назначение модели
+Храните `.env` локально. При повторном запуске с существующим томом PostgreSQL используйте прежние параметры подключения.
 
-Модель `bert-base-uncased` классифицирует английские тексты по семи категориям [Combined Data.csv](https://www.kaggle.com/datasets/sharmisthac/combined-data-csv). В [ноутбуке](ML/BERT/mental_health_bert_classifier.ipynb) приведены анализ, обучение и экспорт. В `training_config.json` для версии 1.0.0 указаны accuracy 83,37%, macro F1 81,11% и weighted F1 83,41%. Вход обрезается до 256 токенов. Метки относятся к тематике текста. Модель может уверенно ошибаться, особенно на повторяющихся фразах, и не предназначена для постановки диагноза или оценки срочности помощи.
+### Запрос через Swagger UI
 
-### Пример curl и авторизация (Bash)
+1. Откройте [документацию API](http://localhost:8000/docs). Для `POST /auth/register` нажмите **Try it out**, задайте логин и пароль и выполните запрос. Допустимы 3–64 символа в логине (латинские буквы, цифры, точка, дефис, подчёркивание) и 8–128 символов в пароле.
+2. Нажмите **Authorize**, введите тот же логин и пароль, подтвердите вход и закройте окно. Swagger UI получит JWT и добавит его к защищённым запросам.
+3. Вызовите `GET /auth/me`, чтобы проверить, под какой учётной записью выполнен вход.
+4. Выполните `POST /forward` с телом запроса ниже.
 
-Swagger: выполните `/auth/register`, затем нажмите **Authorize**, укажите username/password. Для curl:
+```json
+{"text":"I keep worrying about tomorrow and find it difficult to relax."}
+```
+
+Поле `text` принимает от 2 до 20 000 символов после удаления пробелов по краям. Модель обрабатывает первые 256 токенов с учётом специальных токенов.
+
+В ответе `id` соответствует записи истории, `prediction` содержит выбранную метку, `confidence` — её оценку, `scores` — семь пар `label` и `score`. Поле `inference_time_ms` показывает время классификации в миллисекундах, `model_version` содержит версию весов. Оценки модели нельзя интерпретировать как вероятность медицинского диагноза.
+
+### Пример с curl в Bash
+
+При каждом запуске пример создаёт отдельную локальную учётную запись со случайным логином и паролем.
 
 ```bash
-curl http://localhost:8000/info
-curl http://localhost:8000/health
-curl -X POST http://localhost:8000/auth/register \
+base=http://localhost:8000
+login="demo_$(python3 -c 'import secrets; print(secrets.token_hex(5))')"
+password=$(python3 -c 'import secrets; print(secrets.token_hex(16))')
+
+curl -fsS "$base/auth/register" \
   -H 'Content-Type: application/json' \
-  -d '{"username":"student","password":"change-me-123"}'
+  -d "{\"username\":\"$login\",\"password\":\"$password\"}"
 
-TOKEN=$(curl -fsS -X POST http://localhost:8000/auth/token \
-  -d 'username=student&password=change-me-123' | \
-  python -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')
+token=$(curl -fsS "$base/auth/token" \
+  --data-urlencode "username=$login" \
+  --data-urlencode "password=$password" |
+  python3 -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')
 
-curl -X POST http://localhost:8000/forward \
-  -H "Authorization: Bearer $TOKEN" \
+curl -fsS "$base/forward" \
+  -H "Authorization: Bearer $token" \
   -H 'Content-Type: application/json' \
-  -d '{"text":"I have been worrying about tomorrow."}'
+  -d '{"text":"I keep worrying about tomorrow and find it difficult to relax."}'
 
-curl -H "Authorization: Bearer $TOKEN" 'http://localhost:8000/history?limit=10&offset=0'
-curl -H "Authorization: Bearer $TOKEN" http://localhost:8000/stats
-curl -X DELETE -H "Authorization: Bearer $TOKEN" http://localhost:8000/history
+curl -fsS -H "Authorization: Bearer $token" "$base/history?limit=10&offset=0"
+curl -fsS -H "Authorization: Bearer $token" "$base/stats"
 ```
 
-| Метод | Маршрут | Назначение | JWT |
+### Маршруты
+
+| Метод | Путь | JWT | Результат |
 |---|---|---|---|
-| GET | `/info` | Назначение и модель | Нет |
-| GET | `/health` | Готовность БД и модели (503 при отсутствии) | Нет |
-| GET | `/models` | Имя, версия, классы | Нет |
-| POST | `/auth/register` | Регистрация (201) | Нет |
-| POST | `/auth/token` | OAuth2 password form / JWT | Нет |
-| POST | `/forward` | Классификация JSON, все softmax scores | Да |
-| GET | `/history` | Своя история (limit, offset, label) | Да |
-| GET | `/history/{record_id}` | Запись пользователя (404, если недоступна) | Да |
-| GET | `/stats` | Число успешных вызовов /forward, mean и P50/P95/P99 | Да |
-| DELETE | `/history` | Удалить свою историю | Да |
+| GET | `/info` | Нет | Назначение сервиса и ограничения модели |
+| GET | `/health` | Нет | Состояние базы данных и модели |
+| GET | `/models` | Нет | Версия, язык, метки и длина входа |
+| POST | `/auth/register` | Нет | Создание пользователя из JSON, HTTP 201 |
+| POST | `/auth/token` | Нет | Обмен формы `username` и `password` на JWT |
+| GET | `/auth/me` | Да | Идентификатор и логин владельца токена |
+| POST | `/forward` | Да | Классификация текста |
+| GET | `/history` | Да | История с фильтрами `label` и `model_version`, `limit` от 1 до 100 и `offset` от 0 |
+| GET | `/history/{record_id}` | Да | Одна запись пользователя |
+| GET | `/stats` | Да | Число сохранённых предсказаний, среднее, P50, P95 и P99 в мс |
+| DELETE | `/history` | Да | Удаление всей истории текущего пользователя |
 
-Другие ошибки: 400 — занятый username, 401 — недействительные credentials/JWT, 422 — ошибка валидации. Неавторизованные пользователи не могут выполнять inference или получать/удалять историю. Пароли хешируются Argon2; JWT подписывается HS256 с секретом из окружения.
+Пароли хешируются с помощью Argon2. Защищённые маршруты ожидают заголовок `Authorization: Bearer <JWT>`. Сервис возвращает `400` при повторной регистрации логина, `401` при ошибке входа или проверки токена, `404` для недоступной записи истории и `422` при ошибке валидации.
 
-БД хранит только ID владельца, прогноз, confidence, задержку, версию модели и время — **исходный чувствительный текст не сохраняется**. Статистика относится к успешным вызовам `POST /forward` текущего пользователя, сохранившимся в истории. `inference_time_ms` в ответе — только время вычисления модели; `latency_ms` в истории/статистике — серверное время от входа запроса до подготовки ответа (включая JWT, обработку и БД, без сетевой передачи и финальной записи метрики). При пустой истории квантили `null`, после удаления статистика обнуляется. Softmax scores не являются вероятностью медицинского диагноза.
+В истории сохраняются владелец, метка, оценка, версия модели, дата и время обработки запроса. Исходный текст в базу не записывается. Статистика учитывает сохранённые успешные вызовы `/forward` текущего пользователя. После очистки истории количество равно нулю, среднее и квантили равны `null`.
 
-### Локальный запуск без Docker (SQLite)
+### Проверки для разработки
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -e '.[model,dev]'
-python scripts/prepare.py ../bert_mental_health_model.zip   # если модель ещё не подготовлена
-# Для SQLite оставьте DATABASE_URL незаданным.
-alembic upgrade head
-uvicorn app.main:app --reload
+```powershell
+py -3.13 -m venv .venv-check
+.\.venv-check\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv-check\Scripts\ruff.exe check app tests migrations scripts
+.\.venv-check\Scripts\mypy.exe
+.\.venv-check\Scripts\pytest.exe -q
 ```
 
-### Проверки PRO
-
-Для линтера и тестов **без скачивания PyTorch или настоящих весов**:
-
-```bash
-pip install -e '.[dev]'
-ruff check app tests migrations scripts
-mypy
-pytest -q
-```
-
-Проверки CI — `.github/workflows/api.yml`. Тесты используют временную SQLite, миграции Alembic и подставной классификатор, чтобы проверять API независимо от обучения. `test_model_missing` проверяет безопасное состояние без весов. Тестовый классификатор не доступен через конфигурацию реального сервиса.
-
-Слои: `app/api` — HTTP-маршруты; `app/schemas.py` — Pydantic v2; `app/services` — inference и история/статистика; `app/db` — ORM и сессии; `app/core` — настройки/JWT. Сессии и проверка JWT внедряются через `Depends`.
-
-При изменении ORM: `alembic revision --autogenerate -m "description"`, проверить сгенерированный файл и `alembic upgrade head`. Не используем `create_all` вместо миграций.
-
-### Перед сдачей
-
-- Проверить `/forward` и `/health` через Docker.
-- Выполнить проверки PRO и включить успешные результаты в PR.
-- В описании Pull Request указать фактический вклад каждого участника; всем участникам PRO прикрепить ссылку в Akhcheck.
-- Исключить из Git файлы `.env`, веса, конфиденциальные данные и токены. Сервис является учебным прототипом, не готовым к эксплуатации с реальными пациентами.
+Для тестов API используются TestClient, временная SQLite и тестовый классификатор. Для проверки с PostgreSQL и настоящими весами запустите Compose и выполните пример запроса.
 
 ---
 
