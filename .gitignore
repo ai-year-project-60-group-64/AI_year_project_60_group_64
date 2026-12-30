@@ -25,3 +25,6 @@ fastapi_bert*.zip
 pytest-of-*/
 
 .venv-check/
+
+# Local virtual environments
+.venv*/

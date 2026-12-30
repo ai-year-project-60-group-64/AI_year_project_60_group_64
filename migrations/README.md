@@ -7,10 +7,10 @@
 | Таблица | Поля | Назначение |
 |---|---|---|
 | `users` | `id`, `username`, `password_hash` | Уникальный логин и хеш пароля Argon2 |
-| `predictions` | `id`, `user_id`, `label`, `confidence`, `latency_ms`, `model_version`, `created_at` | Результат одного успешного запроса |
+| `predictions` | `id`, `user_id`, `label`, `confidence`, `latency_ms`, `model_version`, `created_at`, `scores`, `text`, `doctor_decision` | Результат одного успешного запроса |
 | `alembic_version` | `version_num` | Текущая ревизия схемы |
 
-Внешний ключ `predictions.user_id` ссылается на `users.id` с каскадным удалением. Индекс `ix_predictions_user_id_id` создан для выборки записей владельца по идентификатору. Исходный текст и массив оценок по классам в таблицу не записываются.
+Внешний ключ `predictions.user_id` ссылается на `users.id` с каскадным удалением. Индекс `ix_predictions_user_id_id` создан для выборки записей владельца по идентификатору. Миграция 0002_prediction_details добавляет nullable JSON-поле scores для оценок классов и nullable поля text и doctor_decision для исходного текста и заключения аккаунта. Новые предсказания сохраняют текст и оценки; у старых записей эти данные могут отсутствовать. GET /history/{record_id} возвращает подробности только владельцу. PUT /history/{record_id}/review сохраняет или очищает его заключение.
 
 ## Проверка схемы
 

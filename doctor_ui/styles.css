@@ -1,0 +1,51 @@
+.stMainBlockContainer { max-width: 1150px; padding-top: 2.5rem; }
+h1, h2, h3 { letter-spacing: -0.025em; }
+[data-testid="stForm"] { max-width: 480px; border-radius: 12px; }
+[data-testid="stMetric"] { background: var(--secondary-background-color); padding: 18px; border-radius: 12px; }
+[data-testid="stToolbar"] { display: none; }
+@media (max-width: 600px) {
+  .stMainBlockContainer { padding-top: 1.25rem; }
+}
+
+[data-testid="stPopoverButton"] { min-width: 2.2rem; padding: 0.35rem; }
+[data-testid="stPopoverButton"] > div > div[aria-hidden="true"] { display: none; }
+
+[data-testid="stPopoverButton"] [data-testid="stMarkdownContainer"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.calendar-title { text-align: center; font-weight: 650; color: #17233c; }
+[class*="_calendar_grid"] button { border-radius: 50%; min-height: 2rem; }
+[class*="_calendar_grid"] [data-testid="stCaptionContainer"] { text-align: center; }
+
+[data-testid="stTextInput"] input:disabled { -webkit-text-fill-color: #17233c; color: #17233c; opacity: 1; }
+
+.st-key-case_list { gap: 0; overflow-x: auto; border: 1px solid #e6eaf0; border-radius: 10px; }
+.case-header, .case-row {
+  display: grid;
+  grid-template-columns: 44px 155px 145px 100px minmax(190px, 1fr) 95px;
+  gap: 12px; align-items: center; padding: 12px 14px; min-width: 860px;
+  font-size: 14px; line-height: 1.4; color: #17233c;
+}
+.case-header { background: #f3f5f8; color: #596579; font-size: 13px; font-weight: 600; }
+.case-number { font-weight: 600; }
+.case-preview { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+[class*="st-key-case_row_"] {
+  position: relative; gap: 0; min-width: 860px; border-top: 1px solid #e6eaf0;
+  background: #fff; cursor: pointer; transition: background-color 120ms ease;
+}
+[class*="st-key-case_row_"]:hover { background: #eaf2ff; }
+[class*="st-key-case_row_"]:focus-within { background: #eaf2ff; outline: 2px solid #2764bf; outline-offset: -2px; }
+[class*="st-key-case_row_"] [data-testid="stElementContainer"]:has([data-testid="stButton"]) {
+  position: absolute; inset: 0; z-index: 2; height: 100%; margin: 0;
+}
+[class*="st-key-case_row_"] [data-testid="stButton"],
+[class*="st-key-case_row_"] button { position: absolute; inset: 0; width: 100%; height: 100%; }
+[class*="st-key-case_row_"] button { opacity: 0; cursor: pointer; border: 0; }
+
+.st-key-case_category [data-testid="stMetricValue"],
+.st-key-case_category [data-testid="stMetricValue"] > div {
+  font-size: 1.4rem;
+  line-height: 1.35;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
