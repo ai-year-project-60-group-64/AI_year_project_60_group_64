@@ -53,6 +53,22 @@ class HistoryItem(BaseModel):
     latency_ms: float
     model_version: str
     created_at: datetime
+    text_preview: str | None = None
+    has_decision: bool = False
+
+
+class HistoryDetail(HistoryItem):
+    """Prediction metadata with optional source text, model scores and account review."""
+
+    scores: list[ClassScore] | None = None
+    text: str | None = None
+    doctor_decision: str | None = None
+
+
+class DoctorReviewRequest(BaseModel):
+    """Validated account review text; an empty decision clears the saved review."""
+
+    decision: Annotated[str, StringConstraints(strip_whitespace=True, max_length=4000)]
 
 
 class HistoryResponse(BaseModel):
